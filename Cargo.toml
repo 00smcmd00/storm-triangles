@@ -1,0 +1,36 @@
+[package]
+name = "storm-triangles"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "3D rotating triangles vortex animation for RP2040 and SSD1306 OLED"
+repository = "https://github.com/00smcmd00/storm-triangles"
+keywords = ["rp2040", "embassy", "ssd1306", "oled", "embedded"]
+categories = ["embedded", "no-std"]
+
+[dependencies]
+cortex-m = { version = "0.7.6", features = ["inline-asm"] }
+cortex-m-rt = "0.7.0"
+
+embassy-executor = { version = "0.10.0", features = [
+    "platform-cortex-m",
+    "executor-thread",
+    "executor-interrupt",
+] }
+embassy-rp = { version = "0.10.0", features = [
+    "unstable-pac",
+    "time-driver",
+    "critical-section-impl",
+    "rp2040",
+] }
+embassy-time = { version = "0.5.1" }
+panic-probe = "1.0.0"
+
+embedded-graphics = "0.8.2"
+ssd1306 = { version = "0.10.0", features = ["async"] }
+libm = "0.2.16"
+
+[[bin]]
+name = "storm-triangles"
+test = false
+bench = false
